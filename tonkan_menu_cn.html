@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>豚かん TONKAN | 中文菜单</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#1b1410;
+    --bg-panel:#241b15;
+    --bg-panel-2:#2c2119;
+    --ember:#d2401f;
+    --ember-soft:#a8341a;
+    --gold:#c89b3c;
+    --gold-soft:#8f6f2b;
+    --cream:#f3e9d2;
+    --muted:#a89173;
+    --line:#3a2c20;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg-deep);
+    color:var(--cream);
+    font-family:'Noto Sans SC',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* grill grate texture */
+  .grate{
+    height:14px;
+    background:repeating-linear-gradient(90deg,var(--gold) 0 3px, transparent 3px 22px);
+    opacity:.55;
+  }
+  header.hero{
+    position:relative;
+    padding:56px 24px 40px;
+    text-align:center;
+    background:
+      radial-gradient(ellipse at 50% -10%, rgba(210,64,31,.35), transparent 60%),
+      var(--bg-panel);
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  header.hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:repeating-linear-gradient(0deg, rgba(200,155,60,.06) 0 2px, transparent 2px 26px);
+    pointer-events:none;
+  }
+  .eyebrow{
+    letter-spacing:.35em;
+    font-size:11px;
+    color:var(--gold);
+    text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  h1.brand{
+    font-family:'Noto Serif SC',serif;
+    font-weight:900;
+    font-size:44px;
+    margin:0 0 6px;
+    color:var(--cream);
+    letter-spacing:.04em;
+  }
+  h1.brand span{color:var(--ember);}
+  .brand-sub{
+    font-size:14px;
+    color:var(--muted);
+    margin-bottom:22px;
+    letter-spacing:.06em;
+  }
+  .tags{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-top:6px;
+  }
+  .tag{
+    border:1px solid var(--gold-soft);
+    color:var(--gold);
+    font-size:12px;
+    padding:6px 14px;
+    border-radius:999px;
+    letter-spacing:.05em;
+  }
+  main{max-width:760px;margin:0 auto;padding:0 18px 60px;}
+  section.cat{margin-top:52px;}
+  .cat-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:6px;
+  }
+  .cat-en{
+    font-size:11px;
+    letter-spacing:.28em;
+    color:var(--gold-soft);
+    text-transform:uppercase;
+    white-space:nowrap;
+  }
+  .cat-title{
+    font-family:'Noto Serif SC',serif;
+    font-weight:700;
+    font-size:26px;
+    color:var(--cream);
+  }
+  .cat-rule{
+    flex:1;
+    height:1px;
+    background:linear-gradient(90deg,var(--line), transparent);
+  }
+  .sub-title{
+    font-size:14px;
+    color:var(--ember);
+    margin:26px 0 10px;
+    font-weight:600;
+    letter-spacing:.05em;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .sub-title::before{
+    content:"";
+    width:6px;height:6px;
+    background:var(--ember);
+    border-radius:50%;
+    display:inline-block;
+  }
+  .dish{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:16px;
+    padding:12px 0;
+    border-bottom:1px dashed var(--line);
+  }
+  .dish:last-child{border-bottom:none;}
+  .dish-name{
+    font-size:16px;
+    font-weight:600;
+    color:var(--cream);
+    line-height:1.5;
+  }
+  .dish-note{
+    display:block;
+    font-size:12.5px;
+    color:var(--muted);
+    font-weight:400;
+    margin-top:2px;
+  }
+  .dish-price{
+    font-family:'Noto Serif SC',serif;
+    font-weight:700;
+    color:var(--gold);
+    font-size:15px;
+    white-space:nowrap;
+    text-align:right;
+    min-width:96px;
+  }
+  .dish-price small{
+    display:block;
+    color:var(--muted);
+    font-weight:400;
+    font-size:11px;
+  }
+  .note-box{
+    margin-top:16px;
+    padding:14px 16px;
+    background:var(--bg-panel-2);
+    border:1px solid var(--line);
+    border-radius:10px;
+    font-size:13px;
+    color:var(--muted);
+    line-height:1.7;
+  }
+  .note-box b{color:var(--gold);}
+  .course-card{
+    background:var(--bg-panel-2);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:20px 20px 18px;
+    margin-top:18px;
+  }
+  .course-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .course-name{
+    font-family:'Noto Serif SC',serif;
+    font-weight:700;
+    font-size:19px;
+    color:var(--cream);
+  }
+  .course-meta{font-size:12px;color:var(--muted);margin-top:4px;}
+  .course-price{
+    font-family:'Noto Serif SC',serif;
+    font-size:22px;
+    color:var(--ember);
+    font-weight:900;
+    white-space:nowrap;
+  }
+  .course-price small{display:block;font-size:11px;color:var(--muted);font-weight:400;}
+  .chip-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:14px;
+  }
+  .chip{
+    background:var(--bg-deep);
+    border:1px solid var(--line);
+    color:var(--cream);
+    font-size:12.5px;
+    padding:5px 11px;
+    border-radius:8px;
+  }
+  .course-extra{
+    margin-top:12px;
+    font-size:12.5px;
+    color:var(--muted);
+    line-height:1.7;
+  }
+  .drink-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px 16px;
+    margin-top:18px;
+  }
+  .drink-item{
+    font-size:13.5px;
+    color:var(--cream);
+    padding:8px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .drink-item small{display:block;color:var(--muted);font-size:11px;}
+  footer{
+    text-align:center;
+    padding:44px 20px 60px;
+    color:var(--muted);
+    font-size:13px;
+    border-top:1px solid var(--line);
+    margin-top:60px;
+  }
+  footer .fname{
+    font-family:'Noto Serif SC',serif;
+    color:var(--cream);
+    font-size:18px;
+    margin-bottom:8px;
+  }
+  footer a{color:var(--gold);text-decoration:none;}
+
+  /* QR tool */
+  .qr-tool{
+    max-width:760px;
+    margin:0 auto 10px;
+    padding:26px 18px 10px;
+  }
+  .qr-card{
+    background:var(--bg-panel-2);
+    border:1px dashed var(--gold-soft);
+    border-radius:14px;
+    padding:22px;
+    text-align:center;
+  }
+  .qr-card h3{
+    font-family:'Noto Serif SC',serif;
+    margin:0 0 6px;
+    color:var(--gold);
+    font-size:16px;
+  }
+  .qr-card p{
+    font-size:12.5px;
+    color:var(--muted);
+    margin:0 0 14px;
+    line-height:1.6;
+  }
+  .qr-row{
+    display:flex;
+    gap:8px;
+    max-width:420px;
+    margin:0 auto 14px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  .qr-row input{
+    flex:1;
+    min-width:200px;
+    padding:10px 12px;
+    border-radius:8px;
+    border:1px solid var(--line);
+    background:var(--bg-deep);
+    color:var(--cream);
+    font-size:13px;
+  }
+  .qr-row button{
+    padding:10px 16px;
+    border-radius:8px;
+    border:none;
+    background:var(--ember);
+    color:#fff;
+    font-weight:600;
+    font-size:13px;
+    cursor:pointer;
+  }
+  .qr-row button:hover{background:var(--ember-soft);}
+  #qrcode{
+    display:inline-block;
+    background:#fff;
+    padding:10px;
+    border-radius:8px;
+    min-height:10px;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="eyebrow">正宗韩式料理 · 新大久保</div>
+  <h1 class="brand">豚<span>かん</span> TONKAN</h1>
+  <div class="brand-sub">中文菜单 · CHINESE MENU</div>
+  <div class="tags">
+    <span class="tag">韩式烤肉</span>
+    <span class="tag">火锅 / 汤类</span>
+    <span class="tag">畅饮套餐</span>
+    <span class="tag">午餐定食</span>
+  </div>
+</header>
+<div class="grate"></div>
+
+<main>
+
+  <!-- MEAT -->
+  <section class="cat" id="meat">
+    <div class="cat-head">
+      <span class="cat-title">精选肉类料理</span>
+      <span class="cat-rule"></span>
+      <span class="cat-en">Meat</span>
+    </div>
+
+    <div class="sub-title">烤猪肉</div>
+    <div class="dish"><div class="dish-name">生五花肉<span class="dish-note">经典韩式烤五花肉（200克）</span></div><div class="dish-price">1,606円</div></div>
+    <div class="dish"><div class="dish-name">鸡腿肉（五花肉风味）<span class="dish-note">200克</span></div><div class="dish-price">1,375円</div></div>
+    <div class="dish"><div class="dish-name">猪颈肉<span class="dish-note">180克</span></div><div class="dish-price">1,485円</div></div>
+    <div class="dish"><div class="dish-name">生梅花肉<span class="dish-note">200克</span></div><div class="dish-price">1,705円</div></div>
+    <div class="dish"><div class="dish-name">辣味五花肉<span class="dish-note">200克</span></div><div class="dish-price">1,705円</div></div>
+    <div class="dish"><div class="dish-name">带骨猪排骨<span class="dish-note">250克</span></div><div class="dish-price">1,815円</div></div>
+    <div class="note-box"><b>提示：</b>肉类点餐需两人份起（六种可自由搭配组合）。</div>
+
+    <div class="sub-title">蒸煮猪肉</div>
+    <div class="dish"><div class="dish-name">菜包肉<span class="dish-note">韩式白切肉，配生菜与配料</span></div>
+      <div class="dish-price">小 1,925円<small>1~2人份</small></div></div>
+    <div class="dish"><div class="dish-name">&nbsp;</div>
+      <div class="dish-price">中 3,278円<small>2~3人份</small></div></div>
+    <div class="dish"><div class="dish-name">&nbsp;</div>
+      <div class="dish-price">大 4,378円<small>3~4人份</small></div></div>
+    <div class="dish"><div class="dish-name">卤味猪蹄</div>
+      <div class="dish-price">小 1,320円<small>1~2人份</small></div></div>
+    <div class="dish"><div class="dish-name">&nbsp;</div><div class="dish-price">中 2,530円<small>2~3人份</small></div></div>
+    <div class="dish"><div class="dish-name">&nbsp;</div><div class="dish-price">大 3,850円<small>3~4人份</small></div></div>
+
+    <div class="sub-title">牛肉</div>
+    <div class="dish"><div class="dish-name">查多巴基<span class="dish-note">薄切牛五花肉</span></div><div class="dish-price">1,606円</div></div>
+    <div class="dish"><div class="dish-name">韩式烤牛肉（不辣）<span class="dish-note">半份 1,606円</span></div><div class="dish-price">3,025円</div></div>
+  </section>
+
+  <!-- HOT POT -->
+  <section class="cat" id="hotpot">
+    <div class="cat-head">
+      <span class="cat-title">火锅 · 汤类料理</span>
+      <span class="cat-rule"></span>
+      <span class="cat-en">Hot Pot</span>
+    </div>
+
+    <div class="dish"><div class="dish-name">马铃薯猪骨汤<span class="dish-note">辣味土豆猪骨锅</span></div>
+      <div class="dish-price">小 1,925円<small>1~2人份</small></div></div>
+    <div class="dish"><div class="dish-name">&nbsp;</div><div class="dish-price">中 3,278円<small>2~3人份</small></div></div>
+    <div class="dish"><div class="dish-name">&nbsp;</div><div class="dish-price">大 4,378円<small>3~4人份</small></div></div>
+
+    <div class="dish"><div class="dish-name">全鸡火锅<span class="dish-note">半份 2,420円</span></div><div class="dish-price">4,378円</div></div>
+    <div class="dish"><div class="dish-name">泡菜汤</div>
+      <div class="dish-price">1,320円<small>大份 2,530円</small></div></div>
+    <div class="dish"><div class="dish-name">嫩豆腐汤</div>
+      <div class="dish-price">1,320円<small>大份 2,530円</small></div></div>
+
+    <div class="note-box">更多汤类火锅品项丰富，欢迎向店员询问详情。</div>
+  </section>
+
+  <!-- A LA CARTE -->
+  <section class="cat" id="alacarte">
+    <div class="cat-head">
+      <span class="cat-title">精选单点料理</span>
+      <span class="cat-rule"></span>
+      <span class="cat-en">A La Carte</span>
+    </div>
+
+    <div class="sub-title">韩式煎饼</div>
+    <div class="dish"><div class="dish-name">泡菜煎饼<span class="dish-note">半份 968円</span></div><div class="dish-price">1,705円</div></div>
+    <div class="dish"><div class="dish-name">海鲜煎饼<span class="dish-note">半份 1,320円</span></div><div class="dish-price">2,183円</div></div>
+    <div class="dish"><div class="dish-name">煎饼加料<span class="dish-note">青辣椒 275円 ／ 奶酪 385円</span></div><div class="dish-price"></div></div>
+
+    <div class="sub-title">其他推荐</div>
+    <div class="dish"><div class="dish-name">韩式蒸蛋</div><div class="dish-price">1,210円</div></div>
+    <div class="dish"><div class="dish-name">冷面</div><div class="dish-price">1,210円</div></div>
+    <div class="dish"><div class="dish-name">辣酱炒鱿鱼<span class="dish-note">半份 1,320円</span></div><div class="dish-price">2,178円</div></div>
+    <div class="dish"><div class="dish-name">辣炒年糕<span class="dish-note">半份 825円</span></div><div class="dish-price">1,452円</div></div>
+    <div class="dish"><div class="dish-name">韩式炒杂菜（粉丝）<span class="dish-note">半份 1,012円</span></div><div class="dish-price">1,925円</div></div>
+
+    <div class="note-box">更多单点料理丰富多样，欢迎向店员询问详情。</div>
+  </section>
+
+  <!-- COURSE -->
+  <section class="cat" id="course">
+    <div class="cat-head">
+      <span class="cat-title">套餐组合</span>
+      <span class="cat-rule"></span>
+      <span class="cat-en">Course</span>
+    </div>
+
+    <div class="course-card">
+      <div class="course-top">
+        <div>
+          <div class="course-name">五花肉自助餐</div>
+          <div class="course-meta">2人起 · 限时2小时</div>
+        </div>
+        <div class="course-price">2,860円<small>每人</small></div>
+      </div>
+      <div class="chip-list">
+        <span class="chip">五花肉</span><span class="chip">辣葱丝</span><span class="chip">什锦凉拌菜</span>
+        <span class="chip">生菜</span><span class="chip">洋葱沙拉</span><span class="chip">泡菜</span>
+      </div>
+      <div class="course-extra">加350円可升级为梅花肉、猪颈肉、鸡腿肉自助；4人以上再加350円可附米饭及汤品或冷面。</div>
+    </div>
+
+    <div class="course-card">
+      <div class="course-top">
+        <div>
+          <div class="course-name">五花肉自助 + 畅饮套餐</div>
+          <div class="course-meta">2人起 · 限时2小时</div>
+        </div>
+        <div class="course-price">4,950円<small>每人</small></div>
+      </div>
+      <div class="course-extra">附赠65种以上酒水畅饮。</div>
+    </div>
+
+    <div class="course-card">
+      <div class="course-top">
+        <div>
+          <div class="course-name">自选烤肉 &amp; 火锅套餐</div>
+          <div class="course-meta">2人起 · 含2小时畅饮</div>
+        </div>
+        <div class="course-price">5,500円<small>每人</small></div>
+      </div>
+      <div class="chip-list">
+        <span class="chip">五花肉</span><span class="chip">菜包肉</span><span class="chip">海鲜煎饼</span>
+        <span class="chip">辣炒年糕</span><span class="chip">炒杂菜</span><span class="chip">马铃薯猪骨汤</span>
+      </div>
+      <div class="course-extra">
+        可更换：五花肉 → 查多巴基／马铃薯猪骨汤 → 嫩豆腐汤<br>
+        ※ 请于用餐前一天完成预约。畅饮延长每30分钟加收每人550円。
+      </div>
+    </div>
+  </section>
+
+  <!-- DRINK -->
+  <section class="cat" id="drink">
+    <div class="cat-head">
+      <span class="cat-title">酒水饮料</span>
+      <span class="cat-rule"></span>
+      <span class="cat-en">Drink</span>
+    </div>
+    <div class="course-card">
+      <div class="course-top">
+        <div>
+          <div class="course-name">2小时畅饮</div>
+          <div class="course-meta">2人起</div>
+        </div>
+        <div class="course-price">2,420円<small>每人</small></div>
+      </div>
+      <div class="course-extra">延长每30分钟加收每人550円 · 也可单点畅饮（不含餐食）。</div>
+      <div class="drink-grid">
+        <div class="drink-item">生啤酒</div>
+        <div class="drink-item">梅酒</div>
+        <div class="drink-item">无酒精啤酒</div>
+        <div class="drink-item">日本清酒</div>
+        <div class="drink-item">沙瓦（Sour）</div>
+        <div class="drink-item">烧酒</div>
+        <div class="drink-item">酎嗨（Chuhai）</div>
+        <div class="drink-item">鸡尾酒</div>
+        <div class="drink-item">高球（Highball）</div>
+        <div class="drink-item">葡萄酒</div>
+        <div class="drink-item">韩国酒<small>马格利酒 · 真露</small></div>
+        <div class="drink-item">软饮料</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LUNCH -->
+  <section class="cat" id="lunch">
+    <div class="cat-head">
+      <span class="cat-title">午餐定食</span>
+      <span class="cat-rule"></span>
+      <span class="cat-en">Lunch</span>
+    </div>
+    <div class="note-box">午餐供应时间：工作日 12:00 ～ 15:00</div>
+
+    <div class="sub-title">人气定食</div>
+    <div class="dish"><div class="dish-name">菜包肉定食<span class="dish-note">附米饭和汤</span></div><div class="dish-price">1,000円</div></div>
+    <div class="dish"><div class="dish-name">烤牛肉定食<span class="dish-note">附米饭和汤</span></div><div class="dish-price">1,000円</div></div>
+    <div class="dish"><div class="dish-name">猪骨汤定食<span class="dish-note">附米饭</span></div><div class="dish-price">950円</div></div>
+    <div class="dish"><div class="dish-name">部队锅定食<span class="dish-note">附米饭</span></div><div class="dish-price">1,000円</div></div>
+    <div class="dish"><div class="dish-name">石锅拌饭</div><div class="dish-price">1,000円</div></div>
+
+    <div class="sub-title">汤锅定食</div>
+    <div class="dish"><div class="dish-name">辣牛肉汤定食<span class="dish-note">附米饭</span></div><div class="dish-price">950円</div></div>
+    <div class="dish"><div class="dish-name">韩式饺子汤</div><div class="dish-price">1,000円</div></div>
+    <div class="dish"><div class="dish-name">味噌汤定食<span class="dish-note">附米饭</span></div><div class="dish-price">900円</div></div>
+    <div class="dish"><div class="dish-name">嫩豆腐汤定食<span class="dish-note">附米饭</span></div><div class="dish-price">900円</div></div>
+    <div class="dish"><div class="dish-name">泡菜汤定食<span class="dish-note">附米饭</span></div><div class="dish-price">900円</div></div>
+
+    <div class="sub-title">尼泊尔风味午餐</div>
+    <div class="dish"><div class="dish-name">尼泊尔风炒面</div><div class="dish-price">950円</div></div>
+    <div class="dish"><div class="dish-name">尼泊尔风炒饭</div><div class="dish-price">950円</div></div>
+    <div class="dish"><div class="dish-name">尼泊尔香料咖喱定食<span class="dish-note">附米饭</span></div><div class="dish-price">950円</div></div>
+
+    <div class="note-box">更多午餐品项丰富，欢迎向店员询问详情。</div>
+  </section>
+
+</main>
+
+<div class="grate"></div>
+
+<footer>
+  <div class="fname">豚かん TONKAN</div>
+  <div>新大久保 · 韩式料理</div>
+  <div style="margin-top:10px;">电话预约 / 咨询：<a href="tel:0332328885">03-3232-8885</a></div>
+  <div style="margin-top:4px;">价格均含税，如有变动请以店内公告为准。</div>
+</footer>
+
+<!-- ============ QR CODE TOOL (for staff use) ============ -->
+<div class="qr-tool">
+  <div class="qr-card">
+    <h3>生成菜单二维码 QR Code</h3>
+    <p>此页面上传到贵店网站后，把该页面的网址粘贴到下方，即可生成可打印的二维码，供顾客扫码查看中文菜单。</p>
+    <div class="qr-row">
+      <input id="qrUrl" type="text" placeholder="例：https://tonkan.jp/menu/cn.html">
+      <button onclick="genQR()">生成</button>
+    </div>
+    <div id="qrcode"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+  function genQR(){
+    const url = document.getElementById('qrUrl').value.trim();
+    const box = document.getElementById('qrcode');
+    box.innerHTML = '';
+    if(!url) return;
+    new QRCode(box, {
+      text: url,
+      width: 180,
+      height: 180,
+      colorDark: "#1b1410",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.M
+    });
+  }
+</script>
+
+</body>
+</html>
